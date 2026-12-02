@@ -1,0 +1,16 @@
+{
+  "development_cycles": 1767,
+  "exact_repeated_full_cycles": 0,
+  "condition_series": 143,
+  "longest_series_cycles": 210,
+  "repeated_four_condition_combinations": 27,
+  "observed_regimes": 37,
+  "possible_regimes": 48,
+  "fs1_mean_median_by_class": {
+    "0": 6.635518333333328,
+    "1": 6.423769999999994,
+    "2": 6.330533333333333
+  },
+  "ps4_zero_cycles": 1238,
+  "ts3_mean_lag_1_r": 0.9999005754548782
+}

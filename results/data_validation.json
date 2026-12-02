@@ -1,0 +1,169 @@
+{
+  "source_url": "https://archive.ics.uci.edu/static/public/447/condition%2Bmonitoring%2Bof%2Bhydraulic%2Bsystems.zip",
+  "archive_sha256": "24128aad2ee45eea7e6b63ebbd9992cdf25d0483a2cebefbfc13bc69079af1f2",
+  "profile_sha256": "867987ca884b2f0fd607ad3918329eba887d095af2befa21122cea518eaa584a",
+  "cycles": 2205,
+  "cycle_duration_seconds": 60,
+  "channels": {
+    "PS1": {
+      "cycles": 2205,
+      "samples_per_cycle": 6000,
+      "sampling_hz": 100,
+      "missing": 0,
+      "infinite": 0,
+      "unit": "бар",
+      "kind": "physical"
+    },
+    "PS2": {
+      "cycles": 2205,
+      "samples_per_cycle": 6000,
+      "sampling_hz": 100,
+      "missing": 0,
+      "infinite": 0,
+      "unit": "бар",
+      "kind": "physical"
+    },
+    "PS3": {
+      "cycles": 2205,
+      "samples_per_cycle": 6000,
+      "sampling_hz": 100,
+      "missing": 0,
+      "infinite": 0,
+      "unit": "бар",
+      "kind": "physical"
+    },
+    "PS4": {
+      "cycles": 2205,
+      "samples_per_cycle": 6000,
+      "sampling_hz": 100,
+      "missing": 0,
+      "infinite": 0,
+      "unit": "бар",
+      "kind": "physical"
+    },
+    "PS5": {
+      "cycles": 2205,
+      "samples_per_cycle": 6000,
+      "sampling_hz": 100,
+      "missing": 0,
+      "infinite": 0,
+      "unit": "бар",
+      "kind": "physical"
+    },
+    "PS6": {
+      "cycles": 2205,
+      "samples_per_cycle": 6000,
+      "sampling_hz": 100,
+      "missing": 0,
+      "infinite": 0,
+      "unit": "бар",
+      "kind": "physical"
+    },
+    "EPS1": {
+      "cycles": 2205,
+      "samples_per_cycle": 6000,
+      "sampling_hz": 100,
+      "missing": 0,
+      "infinite": 0,
+      "unit": "Вт",
+      "kind": "physical"
+    },
+    "FS1": {
+      "cycles": 2205,
+      "samples_per_cycle": 600,
+      "sampling_hz": 10,
+      "missing": 0,
+      "infinite": 0,
+      "unit": "л/мин",
+      "kind": "physical"
+    },
+    "FS2": {
+      "cycles": 2205,
+      "samples_per_cycle": 600,
+      "sampling_hz": 10,
+      "missing": 0,
+      "infinite": 0,
+      "unit": "л/мин",
+      "kind": "physical"
+    },
+    "TS1": {
+      "cycles": 2205,
+      "samples_per_cycle": 60,
+      "sampling_hz": 1,
+      "missing": 0,
+      "infinite": 0,
+      "unit": "°C",
+      "kind": "physical"
+    },
+    "TS2": {
+      "cycles": 2205,
+      "samples_per_cycle": 60,
+      "sampling_hz": 1,
+      "missing": 0,
+      "infinite": 0,
+      "unit": "°C",
+      "kind": "physical"
+    },
+    "TS3": {
+      "cycles": 2205,
+      "samples_per_cycle": 60,
+      "sampling_hz": 1,
+      "missing": 0,
+      "infinite": 0,
+      "unit": "°C",
+      "kind": "physical"
+    },
+    "TS4": {
+      "cycles": 2205,
+      "samples_per_cycle": 60,
+      "sampling_hz": 1,
+      "missing": 0,
+      "infinite": 0,
+      "unit": "°C",
+      "kind": "physical"
+    },
+    "VS1": {
+      "cycles": 2205,
+      "samples_per_cycle": 60,
+      "sampling_hz": 1,
+      "missing": 0,
+      "infinite": 0,
+      "unit": "мм/с",
+      "kind": "physical"
+    },
+    "CE": {
+      "cycles": 2205,
+      "samples_per_cycle": 60,
+      "sampling_hz": 1,
+      "missing": 0,
+      "infinite": 0,
+      "unit": "%",
+      "kind": "virtual"
+    },
+    "CP": {
+      "cycles": 2205,
+      "samples_per_cycle": 60,
+      "sampling_hz": 1,
+      "missing": 0,
+      "infinite": 0,
+      "unit": "кВт",
+      "kind": "virtual"
+    },
+    "SE": {
+      "cycles": 2205,
+      "samples_per_cycle": 60,
+      "sampling_hz": 1,
+      "missing": 0,
+      "infinite": 0,
+      "unit": "%",
+      "kind": "virtual"
+    }
+  },
+  "samples_per_cycle": 43680,
+  "profile_shape": [
+    2205,
+    5
+  ],
+  "profile_missing": 0,
+  "profile_infinite": 0
+}

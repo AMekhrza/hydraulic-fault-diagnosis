@@ -1,0 +1,16 @@
+/.venv/
+/data/raw/
+/data/.download-*/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+*.py[cod]
+*.tmp
+*.part
+/AGENTS.md
+
+.env
+.env.*
+.vscode/
+.idea/
+*.zip
