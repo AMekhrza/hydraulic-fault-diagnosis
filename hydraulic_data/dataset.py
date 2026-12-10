@@ -1,38 +1,42 @@
+from io import BytesIO
+from itertools import islice
 from pathlib import Path
 from warnings import catch_warnings, simplefilter
 
 import numpy as np
 import pandas as pd
 
-from .metadata import CHANNELS, CYCLE_SECONDS, N_CYCLES, PROFILE_LEVELS, TARGET, Channel
+from .metadata import CHANNELS, CYCLE_SECONDS, DEVELOPMENT_END, N_CYCLES, PROFILE_LEVELS, TARGET, Channel
 from .source import ARCHIVE_NAME, verify_source
+
+
+def validate_cycle_ids(ids: pd.Index, last: int) -> None:
+    if (ids.empty or not pd.api.types.is_integer_dtype(ids.dtype) or ids.hasnans
+            or not ids.is_unique or not ids.is_monotonic_increasing
+            or ids[0] < 1 or ids[-1] > last):
+        raise ValueError(f"Selected cycle IDs must be nonempty, integral, unique, sorted and within 1..{last}")
 
 
 def read_matrix(
     path: Path, n_rows: int, n_columns: int, selected_rows: pd.Index | None = None
 ) -> np.ndarray:
     """Read a tab-delimited matrix, optionally exposing only selected cycle IDs."""
-    skip_row = None
+    source = path
     if selected_rows is not None:
-        if (
-            selected_rows.empty
-            or not selected_rows.is_unique
-            or not selected_rows.is_monotonic_increasing
-            or selected_rows.min() < 1
-            or selected_rows.max() > n_rows
-        ):
-            raise ValueError("Selected cycle IDs must be nonempty, unique, sorted and within the file")
-        selected_offsets = set(selected_rows - 1)
-
-        def skip_row(offset: int) -> bool:
-            return offset not in selected_offsets
+        validate_cycle_ids(selected_rows, n_rows)
+        selected_ids = set(selected_rows)
+        source = BytesIO()
+        with path.open("rb") as stream:
+            prefix = islice(stream, int(selected_rows[-1]))
+            source.writelines(line for i, line in enumerate(prefix, 1) if i in selected_ids)
+        source.seek(0)
 
     try:
         with catch_warnings():
             simplefilter("error", pd.errors.ParserWarning)
             frame = pd.read_csv(
-                path, sep="\t", header=None, dtype=np.float64, index_col=False,
-                skip_blank_lines=False, skiprows=skip_row,
+                source, sep="\t", header=None, dtype=np.float64, index_col=False,
+                skip_blank_lines=False,
             )
     except (ValueError, pd.errors.ParserWarning) as error:
         raise ValueError(f"{path.name}: could not read numeric tab-separated rows ({error})") from error
@@ -68,7 +72,8 @@ def load_channel(
     raw_dir: Path, channel: Channel, selected_rows: pd.Index | None = None,
     n_cycles: int = N_CYCLES,
 ) -> np.ndarray:
-    return read_matrix(raw_dir / f"{channel.name}.txt", n_cycles, channel.samples_per_cycle, selected_rows)
+    row_limit = n_cycles if selected_rows is None else min(n_cycles, DEVELOPMENT_END)
+    return read_matrix(raw_dir / f"{channel.name}.txt", row_limit, channel.samples_per_cycle, selected_rows)
 
 
 def validate_dataset(raw_dir: Path) -> dict:

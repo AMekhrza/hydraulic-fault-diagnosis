@@ -4,8 +4,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from .dataset import load_channel, pump_target
-from .metadata import CHANNELS, FAULT_COLUMNS, N_CYCLES, PROFILE_LEVELS, TARGET
+from .dataset import load_channel, pump_target, validate_cycle_ids
+from .metadata import CHANNELS, DEVELOPMENT_END, FAULT_COLUMNS, PROFILE_LEVELS, TARGET
 from .splits import series_ids
 
 LAGS = (1, 5, 10, 20)
@@ -20,8 +20,7 @@ CONDITION_LABELS = {
 
 def summarize_sensors(raw_dir: Path, profile: pd.DataFrame) -> tuple:
     """Read and summarize only the cycles passed in from the development selection."""
-    if len(profile) >= N_CYCLES:
-        raise ValueError("Signal analysis requires a separate development subset")
+    validate_cycle_ids(profile.index, DEVELOPMENT_END)
     labels = pump_target(profile).to_numpy()
     cycles = pd.DataFrame(index=profile.index)
     quality = []

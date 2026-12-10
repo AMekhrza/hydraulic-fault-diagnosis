@@ -9,6 +9,7 @@ SOURCE_URL = (
     "condition%2Bmonitoring%2Bof%2Bhydraulic%2Bsystems.zip"
 )
 N_CYCLES = 2205
+DEVELOPMENT_END = 1767
 CYCLE_SECONDS = 60
 TARGET = "pump_leakage"
 PROFILE_LEVELS = {

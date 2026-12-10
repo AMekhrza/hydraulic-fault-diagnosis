@@ -1,3 +1,5 @@
+import os
+from itertools import islice
 from pathlib import Path
 
 import numpy as np
@@ -54,6 +56,7 @@ def test_pump_labels_are_validated_before_integer_conversion(tmp_path, bad_label
         load_profile(tmp_path, n_cycles=1)
 
 
+@pytest.mark.skipif(os.environ.get("HYDRAULIC_FULL_DATASET_TESTS") != "1", reason="Archived full-signal validation")
 def test_official_dataset_structure_dimensions_and_profile_counts():
     report = validate_dataset(RAW_DIR)
     assert report["cycles"] == 2205
@@ -71,5 +74,11 @@ def test_official_subset_mapping_matches_original_rows():
     ids = pd.Index([1, 3, 21], name="cycle_id")
     channel = next(channel for channel in CHANNELS if channel.name == "FS1")
     with (RAW_DIR / "FS1.txt").open() as stream:
-        originals = [np.fromstring(line, sep="\t") for index, line in enumerate(stream, 1) if index in ids]
+        originals = [np.fromstring(line, sep="\t") for index, line in enumerate(islice(stream, max(ids)), 1) if index in ids]
     np.testing.assert_allclose(load_channel(RAW_DIR, channel, ids), originals, rtol=1e-15, atol=0)
+
+
+@pytest.mark.parametrize("ids", [[], [1768], [1, 1768], [1.5], [2, 1], [1, 1]])
+def test_invalid_development_ids_rejected_before_io(tmp_path, ids):
+    with pytest.raises(ValueError):
+        load_channel(tmp_path, CHANNELS[0], pd.Index(ids))

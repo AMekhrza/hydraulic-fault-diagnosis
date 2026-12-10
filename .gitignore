@@ -14,3 +14,19 @@ __pycache__/
 .vscode/
 .idea/
 *.zip
+
+# Local outputs from the README reproduction commands
+/fs1_replay.csv
+/comparison_replay.csv
+/comparison_replay.png
+
+# Operating-system metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Python coverage output
+/.coverage
+/.coverage.*
+/coverage.xml
+/htmlcov/
